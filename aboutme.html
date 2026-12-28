@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ryometo — Personal Website</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("ryo-theme") || "light";
+      } catch (e) {}
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="aboutme.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+    <main>
+      <!-- HOME -->
+      <section class="banner" id="home">
+        <img class="bimg" alt="" onerror="this.remove()" />
+        <div class="ptcs" aria-hidden="true"></div>
+        <div class="float-icons" aria-hidden="true"></div>
+        <div class="wrap hero">
+          <div class="hero-text">
+            <p class="hello">Hi, I’m</p>
+            <h1 class="logo-big" data-p="nickname">Ryometo</h1>
+            <p class="slogan" data-p="slogan"></p>
+            <p class="role"><b id="type"></b><i class="cur"></i></p>
+            <div class="row">
+              <a class="btn" href="#welcome">Explore my website</a
+              ><a class="btn ghost" href="#about">About me</a>
+            </div>
+          </div>
+          <div class="hero-pic" id="me"></div>
+        </div>
+        <!-- <a class="scrolldown" href="#welcome" aria-label="Scroll down"><i></i></a> -->
+      </section>
+      <section class="wrap sec about-band about-band-soft" id="welcome">
+        <div class="two">
+          <div class="rv">
+            <h2 class="h2">
+              Hello Guysss! So who <span class="gt">Am I?</span>
+            </h2>
+            <p class="lead" data-p="intro"></p>
+            <div class="row">
+              <a class="btn" href="#about">More About Me</a
+              ><a class="btn ghost" href="#tiktok">My TikTok</a>
+            </div>
+          </div>
+          <div class="card rv">
+            <h3>Personal information</h3>
+            <div class="info" id="info"></div>
+          </div>
+        </div>
+      </section>
+      <!-- TURNED OFF FOR NOW (links to the Ideas and Editing sections). Remove this line and the closing line to use it again.
+<section class="wrap sec" style="padding-top:0">
+  <div class="card rv" style="text-align:center;padding:2.4rem"><h2 class="h2">What’s New From Ryometo?</h2><p class="lead" style="margin:auto">New ideas, tutorials, technology information and personal updates.</p>
+    <div class="row" style="justify-content:center"><a class="btn" href="#whatsnew">See what’s new</a><a class="btn ghost" href="#editing">My editing style</a></div></div>
+</section>
+-->
+
+      <!-- ABOUT ME -->
+      <section id="about">
+        <header class="pagehead">
+          <div class="wrap">
+            <h2 class="h1">Get to <span class="gt">Know Me</span></h2>
+            <p class="lead" style="margin-top: 1rem">
+              A friendly introduction to who I am and what I enjoy.
+            </p>
+          </div>
+        </header>
+        <div class="wrap sec">
+          <div class="two">
+            <div class="rv">
+              <h2 class="h2">Who Am I?</h2>
+              <p class="lead" data-p="who"></p>
+            </div>
+            <div class="photo" id="photo"></div>
+          </div>
+        </div>
+        <div class="wrap sec about-band about-band-dark" style="padding-top: 0">
+          <h2 class="h2 rv">My Personality</h2>
+          <div class="grid" id="pers"></div>
+        </div>
+        <div class="wrap sec about-band about-band-soft" style="padding-top: 0">
+          <h2 class="h2 rv">My Interests</h2>
+          <div class="grid" id="ints"></div>
+        </div>
+        <div class="wrap sec about-band about-band-dark" style="padding-top: 0">
+          <h2 class="h2 rv">Things I Enjoy</h2>
+          <div class="grid" id="enjoy"></div>
+        </div>
+        <div class="wrap sec" style="padding-top: 0">
+          <h2 class="h2 rv">My Creative Journey</h2>
+          <div class="tl" id="journey"></div>
+        </div>
+      </section>
+
+      <!-- ===== TURNED OFF FOR NOW: My Ideas and Editing. To use them again, delete this line and the END line below, then follow the notes in aboutme.js and its menu list. =====
+MY IDEAS + WHAT’S NEW:
+<section id="ideas">
+<header class="pagehead"><div class="wrap"><h2 class="h1">My Ideas &amp; <span class="gt">Things I Want to Share</span></h2><p class="lead" style="margin-top:1rem">Creative ideas, useful information, things I discover, my thoughts, and what I’m learning.</p></div></header>
+  <div class="wrap sec" style="padding-top:2rem" id="my-ideas"><h2 class="h2 rv">My Ideas</h2><p class="lead">Select Read More on any card to read the full idea.</p>
+    <div class="bar-tools"><input class="q" id="q-ideas" type="search" placeholder="Search" aria-label="Search"><div class="filters" id="ch-ideas"></div></div>
+    <div class="grid" id="g-ideas"></div></div>
+  <div class="wrap sec" style="padding-top:2rem" id="whatsnew"><h2 class="h2 rv">What’s New From Ryometo?</h2><p class="lead">The latest tutorials, videos, technology information and personal updates.</p>
+    <div class="bar-tools"><input class="q" id="q-upd" type="search" placeholder="Search" aria-label="Search"><div class="filters" id="ch-upd"></div></div>
+    <div class="grid" id="g-upd"></div></div>
+</section>
+
+EDITING:
+<section id="editing">
+<header class="pagehead"><div class="wrap"><h2 class="h1">My Editing Style — <span class="gt">Making Videos More Beautiful</span></h2><p class="lead" style="margin-top:1rem">I enjoy editing videos using CapCut. I like exploring different effects, transitions, smooth movements, color adjustments, and creative techniques to make videos look more attractive. Here, I want to share some of my editing ideas and techniques with you.</p></div></header>
+  <div class="wrap sec" style="padding-top:2rem"><h2 class="h2 rv">Editing Showcase</h2><div class="grid" id="edit-grid"></div></div>
+  <div class="wrap sec" style="padding-top:0"><h2 class="h2 rv">Editing Tutorials</h2><p class="lead" style="margin-bottom:1rem">Open a technique to read the steps, or copy them.</p><div id="tut"></div></div>
+</section>
+
+===== END OF TURNED OFF PART ===== -->
+
+      <!-- MY TIKTOK -->
+      <section class="wrap sec about-band about-band-dark" id="tiktok">
+        <h2 class="h2 rv">
+          Welcome to My <span class="gt">TikTok</span> World
+        </h2>
+        <div id="tt"></div>
+      </section>
+
+      <!-- SOCIAL MEDIA -->
+      <section id="social">
+        <header class="pagehead">
+          <div class="wrap">
+            <h2 class="h1">Let’s <span class="gt">Connect Together</span></h2>
+            <p class="lead" style="margin-top: 1rem">
+              Find me on Telegram, TikTok, or Facebook.
+            </p>
+          </div>
+        </header>
+        <div class="wrap sec" style="padding-top: 2rem">
+          <div id="soc"></div>
+        </div>
+      </section>
+    </main>
+    <script src="aboutme.js"></script>
+  </body>
+</html>
